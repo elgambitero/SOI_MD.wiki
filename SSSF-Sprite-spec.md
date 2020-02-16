@@ -20,7 +20,9 @@ it is composed following this scheme.
 + 2 bytes containing the sprite height.
 + 4 bytes of padding, with 00s.
 + 4 bytes, with the lenght of this frame's header. (FR_HEADER_LENGTH)
-+ FR_HEADER_LENGTH - 12 bytes, with misterious bytes
++ 2 * height bytes, a list of pixel skips.
+    + the first amount of pixels in the buffer are rendered transparent, the second amount is painted with pixels from the pixel buffer, the third amount is render transparent, and so on.
++ FR_HEADER_LENGTH - 2 * height - 12 bytes (usually 8 or 12), with misterious bytes
 
 And then, the pixel info, on palette indexes, said palette is on another file. (clut resource)
 
