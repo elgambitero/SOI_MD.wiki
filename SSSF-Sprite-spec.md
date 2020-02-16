@@ -1,8 +1,27 @@
 Sprite frames are stored in a propietary format that had to be read byte by byte and interpreted. This is the theory on it's structure so far:
 
-+ 4 bytes with the amount of colors in the palette. (from now on, COLORS)
+Please note that everything is stored in big endian because of PowerPC
+
+## File header
+
+The file header is just a frame offset table.
+
++ 4 bytes with the amount of frames in the file. (from now on, FRAMES).
 + 8 bytes of padding, with 00s.
-+ COLORS bytes, with the colors in sets of 4bytes, 00 BB GG RR.
-+ 4 bytes, suspected to be 2 bytes for sprite height and sprite width. (from now on, XX and YY)
-+ 8 bytes of padding
-+ Blocks of XX by YY bytes, with the frames.
++ 4 * FRAMES bytes, with the offsets of the frames.
+
+And after that, the frames, which have a header as well.
+
+## Frame header
+
+it is composed following this scheme.
+
++ 2 bytes containing the sprite width.
++ 2 bytes containing the sprite height.
++ 4 bytes of padding, with 00s.
++ 4 bytes, with the lenght of this frame's header. (FR_HEADER_LENGTH)
++ FR_HEADER_LENGTH - 12 bytes, with misterious bytes
+
+And then, the pixel info, on palette indexes, said palette is on another file. (clut resource)
+
+The misterious bytes are suspected to contain information on the mask referring to transparent pixels. The lenght of the arrays pixels does not match widthXheight. The array does not seem to contain transparent pixels.
